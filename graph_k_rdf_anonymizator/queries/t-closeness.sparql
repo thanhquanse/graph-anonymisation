@@ -1,0 +1,11 @@
+# Pure SPARQL cannot easily compute EMD because it requires comparing per-group distributions to the global distribution and calculating cumulative differences. But you must export these results and run the EMD computation in Python (as provided in the script auditor.py)
+
+SELECT ?age ?based_near ?disease (COUNT(?person) AS ?count)
+WHERE {
+  ?person a foaf:Person ;
+          foaf:age ?age ;
+          foaf:based_near ?based_near ;
+          ex:has_disease ?disease .
+}
+GROUP BY ?age ?based_near ?disease
+ORDER BY ?age ?based_near ?disease

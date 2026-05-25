@@ -1,6 +1,7 @@
 # Library imports
 import argparse
 from datetime import datetime
+import json
 from helpers import *
 from neighborhood_code_extractor.full_neighborhood_code_generator import *
 from neighborhood_code_extractor.encoding_bidirectional_connections import *
@@ -34,6 +35,18 @@ ap.add_argument("--merge_bidirectional_connections",
 ap.add_argument("--k", type=int, help="Size of k for anonymization", required=True)
 ap.add_argument("--weights", nargs="+",
                 help="Enter the weigths of each of the connections for the anonymization. Example: 'age', 0.5, 'based_near', 0.7...", required=False)
+ap.add_argument('--l', type=int, default=None,
+                    help='Minimum l for l-diversity (distinct/entropy/recursive)')
+ap.add_argument('--t', type=float, default=None,
+                    help='Maximum EMD threshold for t-closeness')
+ap.add_argument('--c', type=float, default=1.5,
+                    help='Recursive (c,l)-diversity constant (default 1.5)')
+ap.add_argument('--l_type', type=str, default='distinct',
+                    choices=['distinct', 'entropy', 'recursive'],
+                    help='l-diversity instantiation to use')
+ap.add_argument('--attr_types', type=str, default=None,
+                    help='JSON string mapping sensitive attr to numerical/categorical '
+                         'for t-closeness EMD, e.g. \'{"age":"numerical"}\'')
 args = ap.parse_args()
 
 # Validate Arguments
@@ -106,8 +119,16 @@ if __name__ == "__main__":
     for conn in order_list:
         weights.append(dict_weigths[conn])
 
+    attr_types = json.loads(args.attr_types) if args.attr_types else None
+
     print("\nCall main function to anonymize the graph (containing 2. Similarity computation and 3. Generalization)...")
-    g_anonymized = k_RDF_Anonymity(fnhc_dict, args.k, args.attributes, args.unidirectional_connections, args.bidirectional_connections, weights, hierarchies, args.senstive_attributes)
+    g_anonymized = k_RDF_Anonymity(
+        fnhc_dict, args.k, args.attributes, args.unidirectional_connections,
+        args.bidirectional_connections, weights, hierarchies,
+        args.sensitive_attributes,
+        l=args.l, t=args.t, c=args.c, l_type=args.l_type,
+        attr_types=attr_types
+    )
     print("Anonymization finished.")
 
     # show results & #save graph

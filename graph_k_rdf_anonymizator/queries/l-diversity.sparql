@@ -1,0 +1,10 @@
+SELECT ?age ?based_near (COUNT(DISTINCT ?disease) AS ?distinct_count)
+WHERE {
+  ?person a foaf:Person ;
+          foaf:age ?age ;
+          foaf:based_near ?based_near ;
+          ex:has_disease ?disease .
+}
+GROUP BY ?age ?based_near
+ORDER BY ASC(?distinct_count)
+LIMIT 1

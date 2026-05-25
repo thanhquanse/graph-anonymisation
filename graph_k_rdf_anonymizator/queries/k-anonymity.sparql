@@ -1,0 +1,9 @@
+SELECT ?age ?based_near (COUNT(?person) AS ?group_size)
+WHERE {
+  ?person a foaf:Person ;
+          foaf:age ?age ;
+          foaf:based_near ?based_near .
+}
+GROUP BY ?age ?based_near
+ORDER BY ASC(?group_size)
+LIMIT 1
