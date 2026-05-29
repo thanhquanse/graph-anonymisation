@@ -39,18 +39,18 @@ def sim_attributes(fnhc_u, fnhc_v, hierarchy, attribute):
         int_v = "/"
 
         #define starting level for the hierarchies
-        level = 0
+        level = 1
 
         while int_u != int_v:
-
-            #print("current level: ", level)
+            _level = "level_" + str(level)
+            # print("current level: ", level)
 
             #increase distance
             distance = distance + 1
 
             #set ints as next level in hierarchy
-            int_u = hierarchy.loc[attribute_u][level]
-            int_v = hierarchy.loc[attribute_v][level]
+            int_u = hierarchy.loc[attribute_u][_level]
+            int_v = hierarchy.loc[attribute_v][_level]
 
             #print("int_u: ", int_u)
             #print("int_v: " , int_v)

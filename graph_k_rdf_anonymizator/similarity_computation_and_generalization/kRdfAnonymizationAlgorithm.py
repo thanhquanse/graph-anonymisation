@@ -2,7 +2,7 @@ import copy
 from similarity_computation_and_generalization.similarityComputation import *
 from similarity_computation_and_generalization.generalization import *
 from similarity_computation_and_generalization.buildRDF import *
-from similarity_computation_and_generalization.privacy_constraints import (
+from similarity_computation_and_generalization.privacyConstraints import (
     compute_global_distributions,
     repair_groups,
     suppress_violating_groups,
@@ -46,6 +46,7 @@ def k_RDF_Anonymity(fnhc_dict: dict, k: int, attributes: list,
     # ------------------------------------------------------------------
     # PHASE 1: Greedy grouping (same logic as original)
     # ------------------------------------------------------------------
+    print(f"Length of people: {len(people)} | k: {k}")
     while len(people) >= 2 * k:
         # Pick highest-degree node as target
         maximum = 0
@@ -122,6 +123,7 @@ def k_RDF_Anonymity(fnhc_dict: dict, k: int, attributes: list,
 
         for vertex in best_fitting_vertices:
             if vertex in people:
+                print(f"Removing vertex {vertex} from people...")
                 people.remove(vertex)
 
     # ------------------------------------------------------------------

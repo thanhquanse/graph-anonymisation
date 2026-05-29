@@ -31,16 +31,16 @@ def distance_computation(fnhc_u, fnhc_v, hierarchy, attribute):
 		int_v = "/"
 
 		#define starting level for the hierarchies
-		level = 0
+		level = 1
 
 		while int_u != int_v:
-
+			_level = "level_" + str(level)
 			#increase distance
 			distance = distance + 1
 
 			#set ints as next level in hierarchy
-			int_u = hierarchy.loc[attribute_u][level]
-			int_v = hierarchy.loc[attribute_v][level]
+			int_u = hierarchy.loc[attribute_u][_level]
+			int_v = hierarchy.loc[attribute_v][_level]
 
 			#update level
 			level = level + 1
@@ -55,7 +55,7 @@ def generalize_attribute(neighborhood, fnhc_dict, hierarchy, attribute):
 	###print("\n\nCALLL FUNCTION")
 
 	#start a current maximum distance in 0
-	maximum = 0
+	maximum = 1
 	
 	###print(len(neighborhood))
 
@@ -75,12 +75,12 @@ def generalize_attribute(neighborhood, fnhc_dict, hierarchy, attribute):
 			###print("maximum: ", maximum)
 
 
-
+	_maximum = "level_" + str(maximum)
 	#for every node in best_fitting_vertices and target
 	for j in neighborhood:
 		attribute_j = fnhc_dict[j][attribute]
 		#update the value of attribute attribute for those vertices
-		fnhc_dict[j][attribute] = hierarchy.loc[attribute_j][maximum-1]
+		fnhc_dict[j][attribute] = hierarchy.loc[attribute_j][_maximum]
 		###print(fnhc_dict[j][attribute])
 
 	return fnhc_dict

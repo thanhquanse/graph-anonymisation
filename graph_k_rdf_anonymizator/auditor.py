@@ -296,9 +296,9 @@ def main():
     ttl_file = sys.argv[1]
 
     # Default properties for sbaresearch FOAF output
-    EX = Namespace("http://www.examplepreamble.org/")
+    EX = Namespace("http://xmlns.com/foaf/0.1/")
     qi_props = [FOAF.age, FOAF.based_near]
-    sens_prop = EX.has_disease
+    sens_prop = EX.age #EX.has_disease
     l_type = 'distinct'
 
     # Very crude arg parsing

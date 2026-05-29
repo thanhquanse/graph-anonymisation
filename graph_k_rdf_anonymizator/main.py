@@ -108,7 +108,7 @@ if __name__ == "__main__":
         for attribute in args.attributes:
             hierarchies[attribute] = attribute_reader(args.hierarchies[count])
             count = count+1
-    print("Hierarchies loaded.")
+    print(f"Hierarchies loaded: {hierarchies}")
 
     #convert dicitonary with all properties to two lists
     #make a list of all the attributes to be generalized (order_list)
@@ -125,7 +125,7 @@ if __name__ == "__main__":
     g_anonymized = k_RDF_Anonymity(
         fnhc_dict, args.k, args.attributes, args.unidirectional_connections,
         args.bidirectional_connections, weights, hierarchies,
-        args.sensitive_attributes,
+        args.senstive_attributes,
         l=args.l, t=args.t, c=args.c, l_type=args.l_type,
         attr_types=attr_types
     )
